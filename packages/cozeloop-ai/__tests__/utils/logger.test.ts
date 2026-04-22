@@ -1,6 +1,10 @@
 // Copyright (c) 2026 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
-import { createLoopLogger, LoopLoggable } from '../../src/utils/logger';
+import {
+  createLoopLogger,
+  LoopLoggable,
+  type SimpleLogger,
+} from '../../src/utils/logger';
 
 describe('Test utils/logger.ts', () => {
   describe('🧪 createLoopLogger', () => {
@@ -23,7 +27,7 @@ describe('Test utils/logger.ts', () => {
     }
 
     it('should initialize with provided logger and tag', () => {
-      const mockLogger = vi.fn();
+      const mockLogger = vi.fn<SimpleLogger>();
       const tag = 'TestTag';
 
       const loggable = new TestLoopLoggable(mockLogger, tag);

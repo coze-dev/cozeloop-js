@@ -23,7 +23,7 @@ export interface OAuthCodeGetTokenReq {
   clientSecret: string;
 }
 
-/** @reserved Authorization Code Grant  */
+/** Authorization Code Grant  */
 export class OAuthCodeGrantFlow extends OAuthBaseFlow {
   private _options: OAuthCodeFlowOptions;
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import { readFile } from 'node:fs/promises';
 
-import { type SetupServerApi } from 'msw/lib/node';
+import type { SetupServerApi } from 'msw/node';
 import { HttpResponse } from 'msw';
 
 export function headersToJson(headers: Headers) {

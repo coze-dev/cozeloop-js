@@ -29,6 +29,7 @@ export function safeJSONParse<T>(text: string, defaultValue: T): T {
     const parsed = JSON.parse(text);
     return parsed as T;
   } catch (error) {
+    void error;
     return defaultValue;
   }
 }

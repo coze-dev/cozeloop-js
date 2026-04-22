@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 import { subtle as nodeSubtle } from 'node:crypto';
 
-import { type SimpleLogger } from '../utils/logger';
-import { http } from '../api';
 import { randomStr } from './utils';
 import {
   OAuthBaseFlow,
   type OAuthCodeToken,
   type OAuthRefreshTokenReq,
 } from './oauth-base';
+import { type SimpleLogger } from '../utils/logger';
+import { http } from '../api';
 
 export interface OAuthPKCEFlowOptions {
   baseURL?: string;
@@ -51,7 +51,7 @@ async function generateCodeChallenge(codeVerifier: string) {
     .replace(/\//g, '_');
 }
 
-/** @reserved Authorization Code Flow with PKCE(Proof Key for Code Exchange), see [Flow](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/551be271cc5b4b67afe0985764a2e7e5~tplv-goo7wpa0wc-quality:q75.awebp) */
+/** Authorization Code Flow with PKCE(Proof Key for Code Exchange), see [Flow](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/551be271cc5b4b67afe0985764a2e7e5~tplv-goo7wpa0wc-quality:q75.awebp) */
 export class OAuthPKCEFlow extends OAuthBaseFlow {
   private _options: OAuthPKCEFlowOptions;
 

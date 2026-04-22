@@ -177,7 +177,7 @@ describe('Test Prompt Hub', () => {
       ],
     });
     expect(messageList.length).toBe(4);
-    expect(messageList.at(-1)).toMatchObject({
+    expect(messageList[messageList.length - 1]).toMatchObject({
       role: 'user',
       content: '',
       parts: [

@@ -3,8 +3,8 @@
   "version": "0.0.11",
   "description": "Official Node.js SDK of CozeLoop | 扣子罗盘官方 Node.js SDK",
   "keywords": [
-    "cozeloop",
     "ai",
+    "cozeloop",
     "nodejs",
     "sdk",
     "typescript"
@@ -13,23 +13,13 @@
   "bugs": {
     "url": "https://github.com/coze-dev/cozeloop-js/issues"
   },
+  "license": "MIT",
+  "author": "qihai <mocayo@qq.com>",
   "repository": {
     "type": "git",
     "url": "https://github.com/coze-dev/cozeloop-js.git",
     "directory": "packages/cozeloop-ai"
   },
-  "license": "MIT",
-  "author": "qihai <mocayo@qq.com>",
-  "exports": {
-    ".": {
-      "types": "./dist/typings/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
-    }
-  },
-  "main": "dist/index.js",
-  "module": "dist/index.mjs",
-  "types": "dist/typings/index.d.ts",
   "files": [
     "dist",
     "LICENSE",
@@ -37,10 +27,20 @@
     "CHANGELOG.md",
     "README.zh-CN.md"
   ],
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/typings/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/typings/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
   "scripts": {
     "build": "tsup",
     "build:watch": "tsup --watch",
-    "lint": "eslint ./ --cache",
+    "lint": "oxlint ./",
     "prepublishOnly": "npm run build",
     "start": "vitest watch",
     "test": "vitest run",
@@ -65,7 +65,7 @@
     "set-interval-async": "^3.0.3"
   },
   "devDependencies": {
-    "@loop-infra/eslint-config": "workspace:*",
+    "@loop-infra/oxlint-config": "workspace:*",
     "@loop-infra/ts-config": "workspace:*",
     "@loop-infra/vitest-config": "workspace:*",
     "@types/jsonwebtoken": "^9.0.0",

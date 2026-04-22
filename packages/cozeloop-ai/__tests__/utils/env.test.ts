@@ -120,6 +120,7 @@ describe('Test utils/env.ts', () => {
     });
 
     it('should include tag in the error when provided', () => {
+      let thrownError: unknown;
       try {
         ensureProperty({
           propName: 'testProp',
@@ -127,9 +128,10 @@ describe('Test utils/env.ts', () => {
           tag: 'TestTag',
         });
       } catch (error) {
-        expect(error).toBeInstanceOf(PropertyUnprovidedError);
-        expect((error as PropertyUnprovidedError).tag).toBe('TestTag');
+        thrownError = error;
       }
+      expect(thrownError).toBeInstanceOf(PropertyUnprovidedError);
+      expect((thrownError as PropertyUnprovidedError).tag).toBe('TestTag');
     });
 
     it('should prioritize provided value over environment variable', () => {
