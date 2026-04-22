@@ -24,6 +24,11 @@
       "tags": ["infra"]
     },
     {
+      "packageName": "@loop-infra/oxlint-config",
+      "projectFolder": "config/oxlint-config",
+      "tags": ["infra"]
+    },
+    {
       "packageName": "@loop-infra/ts-config",
       "projectFolder": "config/ts-config",
       "tags": ["infra"]

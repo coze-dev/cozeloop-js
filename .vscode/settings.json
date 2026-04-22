@@ -24,20 +24,21 @@
   "markdownlint.config": {
     "ol-prefix": false
   },
-  "prettier.prettierPath": "config/eslint-config/node_modules/prettier",
   "editor.tabSize": 2,
   "editor.insertSpaces": true,
   "editor.formatOnSave": true,
   "editor.formatOnType": false,
   "editor.formatOnPaste": false,
   "editor.rulers": [80, 120],
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "never"
+    "source.format.oxc": "always",
+    "source.fixAll.oxc": "always"
   },
   "editor.semanticHighlighting.enabled": false,
+  "oxc.path.oxfmt": "config/oxlint-config/node_modules/.bin/oxfmt",
+  "oxc.path.oxlint": "config/oxlint-config/node_modules/.bin/oxlint",
+  "oxc.path.tsgolint": "config/oxlint-config/node_modules/.bin/tsgolint",
   "eslint.probe": ["javascript", "typescript"],
   "eslint.format.enable": true,
   "eslint.lintTask.enable": true,
@@ -78,41 +79,22 @@
   "files.eol": "\n",
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
-  "javascript.validate.enable": false,
-  "typescript.tsdk": "config/ts-config/node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.disableAutomaticTypeAcquisition": true,
-  "typescript.format.enable": false,
-  "typescript.referencesCodeLens.enabled": false,
-  "typescript.preferGoToSourceDefinition": true,
-  "typescript.updateImportsOnFileMove.enabled": "never",
-  "typescript.tsserver.useSyntaxServer": "auto",
-  "typescript.tsserver.maxTsServerMemory": 8192,
-  "typescript.tsserver.experimental.enableProjectDiagnostics": true,
-  "typescript.tsserver.watchOptions": {
+  "js/ts.validate.enabled": false,
+  "js/ts.tsdk.path": "config/ts-config/node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.tsserver.automaticTypeAcquisition.enabled": true,
+  "js/ts.format.enabled": false,
+  "js/ts.suggest.autoImports": true,
+  "js/ts.referencesCodeLens.enabled": false,
+  "js/ts.preferGoToSourceDefinition": true,
+  "js/ts.updateImportsOnFileMove.enabled": "never",
+  "js/ts.tsserver.useSyntaxServer": "auto",
+  "js/ts.tsserver.maxMemory": 8192,
+  "js/ts.tsserver.experimental.enableProjectDiagnostics": true,
+  "js/ts.tsserver.watchOptions": {
     "fallbackPolling": "dynamicPriorityPolling",
     "synchronousWatchDirectory": false,
     "watchDirectory": "dynamicPriorityPolling",
     "watchFile": "useFsEventsOnParentDirectory"
-  },
-  "typescript.validate.enable": true,
-  "typescript.suggest.autoImports": true,
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[yaml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
   }
 }
