@@ -8,6 +8,7 @@
     "types": ["node", "vitest/globals"],
     "target": "es2022",
     "moduleResolution": "nodenext",
+    "rewriteRelativeImportExtensions": true,
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "tsBuildInfoFile": "./temp/.tsbuildinfo"

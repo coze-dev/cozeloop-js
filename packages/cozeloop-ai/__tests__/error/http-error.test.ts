@@ -34,6 +34,22 @@ describe('HttpError', () => {
 });
 
 describe('handleError', () => {
+  it('handles a plain object with an Axios-like response', () => {
+    const error = handleError({
+      code: 404,
+      message: 'Request failed',
+      response: { status: 404, data: { msg: 'Resource not found' } },
+    });
+
+    expect(error?.name).toBe('NotFoundError');
+    expect(error?.message).toBe('msg: Resource not found');
+  });
+
+  it.each([null, undefined, 'failure', { code: 'ECONNABORTED', message: 42 }])(
+    'ignores unrecognized errors: %j',
+    value => expect(handleError(value)).toBeUndefined(),
+  );
+
   it('should handle timeout errors', () => {
     const axiosError = new AxiosError(
       'timeout of 1000ms exceeded',
@@ -76,6 +92,11 @@ describe('handleError', () => {
 });
 
 describe('checkApiResponse', () => {
+  it.each([null, undefined, 'failure', {}, { code: '1' }])(
+    'ignores responses without a numeric code: %j',
+    value => expect(() => checkApiResponse(value, 200)).not.toThrow(),
+  );
+
   it('should throw HttpError for non-zero code', () => {
     const result = { code: 1, msg: 'Error occurred' };
     expect(() => checkApiResponse(result, 200)).toThrow(HttpError);
