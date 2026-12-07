@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
 import './polyfill-async-iterator';
-
 import axios from 'axios';
 
 import { compareVersions } from '../../utils/common';

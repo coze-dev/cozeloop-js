@@ -114,7 +114,7 @@ export class OAuthJWTFlow extends OAuthBaseFlow {
 
   private _validatePrivateKey() {
     // Validate private key format
-    const { privateKey = '' } = this._options;
+    const { privateKey } = this._options;
     const keyFormat = privateKey.includes('BEGIN RSA PRIVATE KEY')
       ? 'RSA'
       : privateKey.includes('BEGIN PRIVATE KEY')

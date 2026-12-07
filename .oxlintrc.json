@@ -1,8 +1,5 @@
 {
-  "options": {
-    "typeAware": true,
-    "typeCheck": true
-  },
+  "extends": ["config/oxlint-config/oxlint.base.json"],
   "ignorePatterns": [
     "**/*.d.ts",
     "**/.storybook/**",

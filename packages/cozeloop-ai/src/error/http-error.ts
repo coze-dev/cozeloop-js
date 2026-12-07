@@ -1,6 +1,5 @@
 // Copyright (c) 2026 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
-/* eslint-disable @typescript-eslint/no-explicit-any -- some error is any */
 import { type AxiosResponseHeaders, isAxiosError } from 'axios';
 
 import {
@@ -100,7 +99,7 @@ export function getErrorName(status: number, code?: number) {
   }
 }
 
-export function handleError(error: any) {
+export function handleError(error: unknown) {
   // axios error like
   if (isAxiosError(error) || (error.code && error.message)) {
     // timeout
@@ -138,7 +137,7 @@ export function handleError(error: any) {
 }
 
 export function checkApiResponse(
-  result: any,
+  result: unknown,
   status: number,
   headers?: AxiosResponseHeaders,
 ) {

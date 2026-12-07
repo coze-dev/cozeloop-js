@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 import { subtle as nodeSubtle } from 'node:crypto';
 
+import { type SimpleLogger } from '../utils/logger';
+import { http } from '../api';
 import { randomStr } from './utils';
 import {
   OAuthBaseFlow,
   type OAuthCodeToken,
   type OAuthRefreshTokenReq,
 } from './oauth-base';
-import { type SimpleLogger } from '../utils/logger';
-import { http } from '../api';
 
 export interface OAuthPKCEFlowOptions {
   baseURL?: string;
