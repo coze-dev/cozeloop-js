@@ -11,7 +11,7 @@ export class CustomRetriever extends BaseRetriever {
   ): Promise<Document[]> {
     // Pass `runManager?.getChild()` when invoking internal runnables to enable tracing
     // const additionalDocs = await someOtherRunnable.invoke(params, runManager?.getChild());
-    return await [
+    return [
       // ...additionalDocs,
       new Document({
         pageContent: `Some document pertaining to ${query}`,

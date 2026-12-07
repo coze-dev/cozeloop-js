@@ -68,7 +68,6 @@ function parseContent(message?: BaseMessage) {
   return undefined;
 }
 
-// eslint-disable-next-line complexity -- skip
 function parsePart(complex: MessageContentComplex): LoopMessageContentPart {
   switch (complex.type) {
     case 'text':

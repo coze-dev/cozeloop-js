@@ -59,7 +59,7 @@ describe('BatchingQueue', () => {
     queue.enqueue(2);
     queue.destroy();
 
-    // eslint-disable-next-line @typescript-eslint/dot-notation -- skip
+    // oxlint-disable-next-line typescript/dot-notation -- skip
     expect(queue['_timer']).toBeNull();
     expect(onDequeue).toHaveBeenCalledTimes(1);
   });

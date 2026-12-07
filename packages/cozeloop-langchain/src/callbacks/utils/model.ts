@@ -38,8 +38,8 @@ export function extractLLMAttributes(
   metadata?: Record<string, unknown>,
 ) {
   const mixed: Record<string, unknown> = {
-    ...(extraParams?.invocation_params || {}),
-    ...(metadata || {}),
+    ...(extraParams?.invocation_params as Record<string, unknown> | undefined),
+    ...metadata,
   };
 
   // guess model name
@@ -62,7 +62,7 @@ export function extractLLMAttributes(
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- skip
+// oxlint-disable-next-line typescript/no-explicit-any -- skip
 function parseUsage(usage: any = {}) {
   const prompt_tokens = usage.promptTokens ?? usage.prompt_tokens ?? 0;
   const completion_tokens =
