@@ -11,20 +11,18 @@ module.exports = {
       '**/common/_templates/!(_*)/**/(.)?*',
     ]);
     const changedFileGroup = await groupChangedFilesByProject(match);
-    const lintCmds = Object.entries(changedFileGroup).map(
+    const lintCmds = Object.entries(changedFileGroup).flatMap(
       ([packageName, changedFiles]) => {
         const rushConfiguration = getRushConfiguration();
         const { projectFolder, packageJson } =
           rushConfiguration.getProjectByName(packageName);
+        if (!/^oxlint\b/.test(packageJson.scripts?.lint)) return [];
         const filesToCheck = changedFiles
           .map(f => path.relative(projectFolder, f))
           .join(' ');
-        // TSESTREE_SINGLE_RUN doc https://typescript-eslint.io/packages/parser/#allowautomaticsingleruninference
         return [
           `cd ${projectFolder}`,
-          /^oxlint\b/.test(packageJson.scripts?.lint)
-            ? `./node_modules/.bin/oxlint --fix -- ${filesToCheck}`
-            : `TSESTREE_SINGLE_RUN=true eslint --fix --cache ${filesToCheck} --no-error-on-unmatched-pattern`,
+          `./node_modules/.bin/oxlint --fix -- ${filesToCheck}`,
         ].join(' && ');
       },
     );

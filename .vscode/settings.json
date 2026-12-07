@@ -39,11 +39,6 @@
   "oxc.path.oxfmt": "config/oxlint-config/node_modules/.bin/oxfmt",
   "oxc.path.oxlint": "config/oxlint-config/node_modules/.bin/oxlint",
   "oxc.path.tsgolint": "config/oxlint-config/node_modules/.bin/tsgolint",
-  "eslint.probe": ["javascript", "typescript"],
-  "eslint.format.enable": true,
-  "eslint.lintTask.enable": true,
-  "eslint.nodePath": "config/eslint-config/node_modules/eslint",
-  "eslint.workingDirectories": [{ "mode": "auto" }],
   "search.followSymlinks": false,
   "search.useIgnoreFiles": true,
   "search.exclude": {
@@ -65,8 +60,6 @@
   "files.defaultLanguage": "plaintext",
   "files.associations": {
     ".babelrc": "json",
-    ".eslintrc": "jsonc",
-    ".eslintrc*.json": "jsonc",
     ".stylelintrc": "javascript",
     "stylelintrc": "jsonc",
     "*.json": "jsonc",
