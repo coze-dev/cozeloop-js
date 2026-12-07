@@ -131,7 +131,9 @@ export function toVariableVals(variables?: PromptVariables) {
 
   for (const [key, val] of Object.entries(variables)) {
     const vv = toVariableVal(key, val);
-    vv && vals.push(vv);
+    if (vv) {
+      vals.push(vv);
+    }
   }
 
   return vals;

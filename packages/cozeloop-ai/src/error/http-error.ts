@@ -37,9 +37,15 @@ export class HttpError extends Error {
       const msgs: string[] = [];
       const { code, msg } = result;
 
-      code && msgs.push(`code: ${code}`);
-      msg && msgs.push(`msg: ${msg}`);
-      logId && msgs.push(`logId: ${logId}`);
+      if (code) {
+        msgs.push(`code: ${code}`);
+      }
+      if (msg) {
+        msgs.push(`msg: ${msg}`);
+      }
+      if (logId) {
+        msgs.push(`logId: ${logId}`);
+      }
 
       return msgs.join(', ');
     }
