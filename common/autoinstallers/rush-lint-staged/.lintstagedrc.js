@@ -36,5 +36,5 @@ module.exports = {
         .join(' ')}`,
     ];
   },
-  '**/*.json': 'prettier --write',
+  '**/*.json': 'oxfmt --write',
 };
