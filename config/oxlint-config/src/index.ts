@@ -1,11 +1,11 @@
-// export { defineConfig } from 'oxlint';
-// export type { OxlintConfig } from 'oxlint';
+import { defineConfig as defineOxlintConfig, type OxlintConfig } from 'oxlint';
+import sharedConfig from '../oxlint.config.ts';
 
-import { defineConfig as _defineConfig, type OxlintConfig } from 'oxlint';
-
-// export { defineConfig } from 'oxlint';
 export type { OxlintConfig } from 'oxlint';
 
-export function defineConfig(config: OxlintConfig) {
-  return _defineConfig(config);
+export function defineConfig(config: OxlintConfig = {}): OxlintConfig {
+  return defineOxlintConfig({
+    ...config,
+    extends: [sharedConfig, ...(config.extends ?? [])],
+  });
 }
