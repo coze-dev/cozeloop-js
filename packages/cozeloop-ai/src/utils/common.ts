@@ -33,7 +33,7 @@ export function mergeConfig<T = any>(...objects: any[]) {
     }
     for (const key in obj) {
       if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        if (isPlainObject(obj[key]) && !Array.isArray(obj[key])) {
+        if (isPlainObject(obj[key])) {
           result[key] = mergeConfig(result[key] || {}, obj[key]);
         } else {
           result[key] = obj[key];

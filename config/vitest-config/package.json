@@ -8,7 +8,7 @@
   "scripts": {
     "build": "exit",
     "dev": "npm run build -- -w",
-    "lint": "eslint ./ --cache --quiet",
+    "lint": "oxlint ./ --quiet",
     "test": "exit 0",
     "test:cov": "exit 0"
   },
@@ -16,7 +16,7 @@
     "vite-tsconfig-paths": "^4.2.1"
   },
   "devDependencies": {
-    "@loop-infra/eslint-config": "workspace:*",
+    "@loop-infra/oxlint-config": "workspace:*",
     "@loop-infra/ts-config": "workspace:*",
     "@types/node": "^24",
     "@vitejs/plugin-react": "~4.3.3",

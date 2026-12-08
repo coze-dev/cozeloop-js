@@ -2,7 +2,7 @@
   "recommendations": [
     "cpylua.language-postcss",
     "editorconfig.editorconfig",
-    "esbenp.prettier-vscode",
+    "oxc.oxc-vscode",
     "mkaufman.htmlhint",
     "streetsidesoftware.code-spell-checker",
     "codezombiech.gitignore",

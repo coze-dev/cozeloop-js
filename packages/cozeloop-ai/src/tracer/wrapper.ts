@@ -52,7 +52,9 @@ function injectBaggages(
   let updatedTraceState = traceState ?? new TraceState();
 
   for (const [key, value] of Object.entries(baggages)) {
-    value && (updatedTraceState = updatedTraceState.set(key, value));
+    if (value) {
+      updatedTraceState = updatedTraceState.set(key, value);
+    }
   }
 
   activeContext = trace.setSpanContext(activeContext, {
@@ -85,7 +87,9 @@ function traceData<F extends (...args: Parameters<F>) => ReturnType<F>>(
 
   let activeContext = context.active();
 
-  disableTracing && (activeContext = suppressTracing(context.active()));
+  if (disableTracing) {
+    activeContext = suppressTracing(activeContext);
+  }
 
   let customRootSpanId: string | undefined;
 
@@ -106,11 +110,12 @@ function traceData<F extends (...args: Parameters<F>) => ReturnType<F>>(
       },
       activeContext,
       (span: Span) => {
-        customRootSpanId &&
+        if (customRootSpanId) {
           span.setAttribute(
             COZELOOP_TRACE_BASIC_TAGS.SPAN_CUSTOM_ROOT_SPAN_ID,
             customRootSpanId,
           );
+        }
 
         const collectAttributes = (result: ReturnType<F>) => {
           if (attributes) {

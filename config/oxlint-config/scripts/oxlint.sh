@@ -10,10 +10,10 @@ if ! command -v realpath &>/dev/null; then
 fi
 ROOT_DIR=$(realpath "$BASE_DIR/../")
 
-args=("--cache")
+args=()
 
 if [ "$CI" = "true" ]; then
     args+=("--quiet")
 fi
 
-bash "$ROOT_DIR/node_modules/.bin/eslint" "${args[@]}" "$@"
+bash "$ROOT_DIR/node_modules/.bin/oxlint" "${args[@]}" "$@"

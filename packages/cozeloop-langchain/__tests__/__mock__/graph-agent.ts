@@ -18,7 +18,7 @@ const search = tool(
   {
     name: 'search',
     description: 'Call to surf the web.',
-    schema: searchSchema.toJsonSchema() as any,
+    schema: searchSchema.toJsonSchema(),
   },
 );
 

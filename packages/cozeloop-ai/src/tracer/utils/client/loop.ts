@@ -283,8 +283,10 @@ export class LoopTraceSpanConverter extends LoopLoggable {
         this.MAX_TAG_SIZE,
       );
 
-      isTruncated = isTruncated || isValueTruncated;
-      isValueTruncated && (processedValue = truncatedValue);
+      if (isValueTruncated) {
+        isTruncated = true;
+        processedValue = truncatedValue;
+      }
     }
 
     if (isTruncated && !this._cutOffTagKeys.includes(processedKey)) {

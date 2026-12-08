@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
 declare module 'rimraf' {
-  import fs from 'node:fs';
+  import type fs from 'node:fs';
 
   export function sync(path: string, options?: Options): void;
 

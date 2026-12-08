@@ -37,7 +37,7 @@
   "scripts": {
     "build": "tsup",
     "build:watch": "tsup --watch",
-    "lint": "eslint ./ --cache",
+    "lint": "oxlint ./",
     "prepublishOnly": "npm run build",
     "start": "vitest watch",
     "test": "vitest run",
@@ -58,7 +58,7 @@
     "@langchain/core": "^1.1.8",
     "@langchain/langgraph": "^1.0.7",
     "@langchain/openai": "^1.2.0",
-    "@loop-infra/eslint-config": "workspace:*",
+    "@loop-infra/oxlint-config": "workspace:*",
     "@loop-infra/ts-config": "workspace:*",
     "@loop-infra/vitest-config": "workspace:*",
     "@types/node": "^24",

@@ -21,7 +21,7 @@ export function filterMessageBody(str?: string) {
     return '-';
   }
 
-  const emailRegex = /(\b[\w\.-]+@)([\w\.-]+\.\w{2,4}\b)/gi;
+  const emailRegex = /(\b[\w.-]+@)([\w.-]+\.\w{2,4}\b)/gi;
   const numberRegex = /(\d{4,})/g;
 
   return str

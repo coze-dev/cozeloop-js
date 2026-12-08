@@ -1,0 +1,26 @@
+{
+  "name": "@loop-infra/oxlint-config",
+  "version": "0.0.1",
+  "author": "qihai@bytedance.com",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "main": "src/index.ts",
+  "bin": {
+    "oxlint": "./scripts/oxlint.sh"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "lint": "oxlint ./ --quiet",
+    "test": "exit 0",
+    "test:cov": "exit 0"
+  },
+  "dependencies": {
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5.5.3"
+  }
+}

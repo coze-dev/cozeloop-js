@@ -12,13 +12,11 @@
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "forceConsistentCasingInFileNames": true,
-    "moduleResolution": "Node10",
     "lib": ["ES2015"],
     "module": "CommonJS",
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": false,
     "removeComments": false,
-    "resolveJsonModule": true,
     "skipLibCheck": true,
     "sourceMap": false,
     "strict": true,
@@ -36,6 +34,6 @@
   },
   "ts-node": {
     "swc": true,
-    "esm": true,
+    "esm": true
   }
 }

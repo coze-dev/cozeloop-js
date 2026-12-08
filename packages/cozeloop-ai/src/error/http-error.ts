@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
-/* eslint-disable @typescript-eslint/no-explicit-any -- some error is any */
-import { type AxiosResponseHeaders, isAxiosError } from 'axios';
+import { AxiosHeaders, type AxiosResponseHeaders, isAxiosError } from 'axios';
+import { isNumber, isObjectType, isPlainObject, isString } from 'remeda';
 
 import {
   HttpStatusCode,
@@ -38,9 +38,15 @@ export class HttpError extends Error {
       const msgs: string[] = [];
       const { code, msg } = result;
 
-      code && msgs.push(`code: ${code}`);
-      msg && msgs.push(`msg: ${msg}`);
-      logId && msgs.push(`logId: ${logId}`);
+      if (code) {
+        msgs.push(`code: ${code}`);
+      }
+      if (msg) {
+        msgs.push(`msg: ${msg}`);
+      }
+      if (logId) {
+        msgs.push(`logId: ${logId}`);
+      }
 
       return msgs.join(', ');
     }
@@ -100,9 +106,20 @@ export function getErrorName(status: number, code?: number) {
   }
 }
 
-export function handleError(error: any) {
+export function handleError(error: unknown) {
   // axios error like
-  if (isAxiosError(error) || (error.code && error.message)) {
+  if (
+    isObjectType(error) &&
+    'message' in error &&
+    isString(error.message) &&
+    (isAxiosError(error) || ('code' in error && error.code && error.message))
+  ) {
+    const response = 'response' in error && isPlainObject(error.response)
+      ? error.response
+      : undefined;
+    const headers = response?.headers instanceof AxiosHeaders || isPlainObject(response?.headers)
+      ? response.headers
+      : undefined;
     // timeout
     if (
       (error.code === 'ECONNABORTED' && error.message.includes('timeout')) ||
@@ -112,7 +129,7 @@ export function handleError(error: any) {
         name: 'TimeoutError',
         status: HttpStatusCode.RequestTimeout,
         message: `Request timeout: ${error.message}`,
-        headers: error.response?.headers as AxiosResponseHeaders,
+        headers,
       });
     }
 
@@ -125,24 +142,27 @@ export function handleError(error: any) {
       });
     }
 
-    const status = error.response?.status || HttpStatusCode.InternalServerError;
+    const status =
+      isNumber(response?.status) && response.status
+        ? response.status
+        : HttpStatusCode.InternalServerError;
 
     return new HttpError({
       name: getErrorName(status, Number(error.code)),
       status,
       message: error.message,
-      result: error.response?.data,
-      headers: error.response?.headers as AxiosResponseHeaders,
+      result: response?.data,
+      headers,
     });
   }
 }
 
 export function checkApiResponse(
-  result: any,
+  result: unknown,
   status: number,
   headers?: AxiosResponseHeaders,
 ) {
-  if (typeof result?.code === 'number' && result.code !== 0) {
+  if (isPlainObject(result) && isNumber(result.code) && result.code !== 0) {
     throw new HttpError({
       name: 'ApiError',
       status,

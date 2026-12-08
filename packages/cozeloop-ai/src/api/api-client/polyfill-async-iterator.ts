@@ -49,5 +49,6 @@ if (
   typeof ReadableStream.prototype[Symbol.asyncIterator] === 'undefined'
 ) {
   ReadableStream.prototype[Symbol.asyncIterator] =
+    // oxlint-disable-next-line typescript/unbound-method
     ReadableStream.prototype.values;
 }

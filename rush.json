@@ -19,8 +19,8 @@
   },
   "projects": [
     {
-      "packageName": "@loop-infra/eslint-config",
-      "projectFolder": "config/eslint-config",
+      "packageName": "@loop-infra/oxlint-config",
+      "projectFolder": "config/oxlint-config",
       "tags": ["infra"]
     },
     {

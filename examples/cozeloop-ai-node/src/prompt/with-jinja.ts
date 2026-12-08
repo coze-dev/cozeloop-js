@@ -1,4 +1,3 @@
-/* eslint-disable max-len -- skip */
 import assert from 'node:assert';
 
 import { type Message, type PromptVariables, PromptHub } from '@cozeloop/ai';

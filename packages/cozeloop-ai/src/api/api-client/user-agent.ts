@@ -24,6 +24,7 @@ function getOSEnv() {
         }
       }
     } catch (error) {
+      void error;
       // Keep the default os.release() value if parsing fails
     }
   } else if (platform === 'win32') {

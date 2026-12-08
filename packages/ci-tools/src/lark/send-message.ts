@@ -8,13 +8,13 @@ import { larkOptionSchema } from './schema';
 
 async function sendMessage(this: Command) {
   const options = larkOptionSchema.parse(this.opts);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- `im.message.create` does not export param type
+  // oxlint-disable-next-line typescript/no-explicit-any -- `im.message.create` does not export param type
   const message = safeJsonParse<any>(this.args[0]);
   if (!message) {
     throw new Error('Invalid message body');
   }
   const client = new Client(options);
-  const resp = await await client.im.message.create(message);
+  const resp = await client.im.message.create(message);
 
   if (resp.code !== 0) {
     throw new Error(resp.msg);

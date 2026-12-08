@@ -95,7 +95,7 @@ export function parseEventChunk<T>(chunk: string) {
  *
  * @param stream `ReadableStream<Uint8Array>` | `NodeJS.ReadableStream`
  * @param parseChunk chunk => T
- * @returns `Generator<T>`
+ * @yields {T} parsed chunks
  */
 export async function* generateChunks<T>(
   stream: ReadableStream<Uint8Array> | NodeJS.ReadableStream | undefined | null,

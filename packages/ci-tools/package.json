@@ -27,7 +27,7 @@
   "scripts": {
     "build": "tsup",
     "build:watch": "tsup --watch",
-    "lint": "eslint ./ --cache",
+    "lint": "oxlint ./",
     "prepublishOnly": "npm run build",
     "start": "vitest watch",
     "test": "vitest run --passWithNoTests",
@@ -40,7 +40,7 @@
     "commander": "^14.0.0"
   },
   "devDependencies": {
-    "@loop-infra/eslint-config": "workspace:*",
+    "@loop-infra/oxlint-config": "workspace:*",
     "@loop-infra/ts-config": "workspace:*",
     "@loop-infra/vitest-config": "workspace:*",
     "@types/node": "^24",
